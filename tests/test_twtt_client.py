@@ -31,19 +31,19 @@ GUI_CONFIG = {
         "way_1.channels[0].channel": "1",
         "way_1.channels[1].endpoint": "/timetagger/bob",
         "way_1.channels[1].channel": "2",
-        "way_1.peak0": 1790000,
+        "way_1.peak0_ps": 1790000,
         "way_1.range_ns": 10,
-        "way_1.time_bin": 0.1,
-        "way_1.time_integration_ms": None,
+        "way_1.time_bin_ns": 0.1,
+        "way_1.integration_time_s": None,
         "way_2.coincidences_endpoint": "coincidences_analyzer",
         "way_2.channels[0].endpoint": "/timetagger/bob",
         "way_2.channels[0].channel": "1",
         "way_2.channels[1].endpoint": "/timetagger/alice",
         "way_2.channels[1].channel": "2",
-        "way_2.peak0": 1746000,
+        "way_2.peak0_ps": 1746000,
         "way_2.range_ns": 10,
-        "way_2.time_bin": 0.1,
-        "way_2.time_integration_ms": None,
+        "way_2.time_bin_ns": 0.1,
+        "way_2.integration_time_s": None,
     },
     "schedule": {
         "start_option": "now",
@@ -122,7 +122,7 @@ class TwttClientTests(unittest.TestCase):
     def test_reconstructs_gui_flat_parameters_and_omits_empty_values(self):
         parameters = reconstruct_parameters(self.config["parameters_flat"])
 
-        self.assertEqual(parameters["way_1"]["peak0"], 1790000)
+        self.assertEqual(parameters["way_1"]["peak0_ps"], 1790000)
         self.assertEqual(
             parameters["way_1"]["channels"],
             [
@@ -130,7 +130,7 @@ class TwttClientTests(unittest.TestCase):
                 {"endpoint": "/timetagger/bob", "channel": "2"},
             ],
         )
-        self.assertNotIn("time_integration_ms", parameters["way_1"])
+        self.assertNotIn("integration_time_s", parameters["way_1"])
         self.assertEqual(parameters["way_2"]["coincidences_endpoint"], "coincidences_analyzer")
 
     def test_builds_the_same_schedule_as_gui(self):
@@ -158,7 +158,7 @@ class TwttClientTests(unittest.TestCase):
             self.assertTrue(arguments["stream_results"])
             self.assertTrue(arguments["redirect_to_storage"])
             self.assertEqual(arguments["schedule"], "now||")
-            self.assertEqual(arguments["parameters"]["way_2"]["peak0"], 1746000)
+            self.assertEqual(arguments["parameters"]["way_2"]["peak0_ps"], 1746000)
 
             result = {
                 "offset_ps": 12.5,
